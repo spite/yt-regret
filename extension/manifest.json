@@ -10,6 +10,13 @@
     "128": "icons/icon128.png"
   },
   "version": "2.0.1",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "yt-regret@spite.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
   "permissions": ["storage"],
   "host_permissions": ["https://www.youtube.com/*"],
   "options_ui": {

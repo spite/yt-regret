@@ -51,10 +51,14 @@ YT Regret lets you take those views back. One click removes a video from your wa
 
 - **Chrome Web Store:** [Install YT Regret](https://chromewebstore.google.com/detail/cijjahokiojkmljkhgmhomabmecheodo)
 - **Website:** [spite.github.io/yt-regret](https://spite.github.io/yt-regret/)
-- **From source:**
+- **From source (Chrome):**
   1. Clone this repo.
   2. Open `chrome://extensions` and turn on **Developer mode**.
   3. Click **Load unpacked** and select the `extension` folder.
+- **From source (Firefox 140 or later, desktop):**
+  1. Clone this repo.
+  2. Open `about:debugging#/runtime/this-firefox`.
+  3. Click **Load Temporary Add-on…** and select `extension/manifest.json`. Firefox keeps it loaded until you close the browser.
 
 You need to be signed in to YouTube, since watch history belongs to your account.
 
@@ -63,8 +67,8 @@ You need to be signed in to YouTube, since watch history belongs to your account
 YouTube's public API has no access to watch history (Google removed it in 2016), so YT Regret does what YouTube's own history page does. It finds the video in your history and sends the same "Remove from watch history" request YouTube sends when you click ✕ there. Everything happens in your browser, signed in as you, on youtube.com.
 
 - **Nothing leaves your browser.** No servers, no analytics, no tracking. The only requests go to youtube.com, for your own account. See the [privacy policy](PRIVACY.md).
-- **Permissions:** access to `www.youtube.com` (to add the buttons and make the removal requests) and `storage` (to save your settings). Chrome shows the youtube.com access as "Read and change your data on www.youtube.com".
-- Settings sync across devices signed into the same Chrome account. The removal queue stays in youtube.com's local storage in each browser.
+- **Permissions:** access to `www.youtube.com` (to add the buttons and make the removal requests) and `storage` (to save your settings). Chrome shows the youtube.com access as "Read and change your data on www.youtube.com", Firefox as "Access your data for www.youtube.com".
+- Settings sync across devices through Chrome sync or Firefox Sync. The removal queue stays in youtube.com's local storage in each browser.
 
 ## Good to know
 
@@ -85,7 +89,9 @@ tools/
   make-icons.cjs    renders the icons: npm install && npm run icons
 ```
 
-There's no build step. Edit the files, then reload the extension in `chrome://extensions`, and reload your YouTube tabs as well.
+There's no build step. Edit the files, then reload the extension (in `chrome://extensions`, or with **Reload** in Firefox's `about:debugging`), and reload your YouTube tabs as well.
+
+`npm run package` builds `dist/yt-regret-<version>.zip`, the same file for the Chrome Web Store and addons.mozilla.org.
 
 ## License
 

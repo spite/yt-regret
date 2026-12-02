@@ -1,4 +1,4 @@
-// Builds dist/yt-regret-<version>.zip for the Chrome Web Store from extension/.
+// Builds dist/yt-regret-<version>.zip from extension/, for both the Chrome Web Store and addons.mozilla.org.
 // Usage: npm run package
 const fs = require('fs');
 const path = require('path');
